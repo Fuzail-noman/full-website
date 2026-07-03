@@ -41,7 +41,7 @@ export default function Sign_up() {
 
     try {
       const res = await axios.post(
-        "https://lumora-one-xi.vercel.app/api/auth/signup",
+        "https://lumora-git-main-fuzail-s-projects2.vercel.app/api/auth/signup",
         {
           name: form.name,
           email: form.email,

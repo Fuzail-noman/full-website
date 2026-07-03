@@ -30,7 +30,7 @@ export default function Sign_in() {
 
     try {
       const res = await axios.post(
-        "https://lumora-one-xi.vercel.app/api/auth/login",
+        "https://lumora-git-main-fuzail-s-projects2.vercel.app/api/auth/login",
         form
       );
 
