@@ -30,7 +30,7 @@ export default function Sign_in() {
 
     try {
       const res = await axios.post(
-        "https://lumora-git-main-fuzail-s-projects2.vercel.app/api/auth/login",
+        "https://step-checking-xpze.vercel.app/api/auth/login",
         form
       );
 
@@ -63,7 +63,7 @@ export default function Sign_in() {
   ) => {
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/auth/google",
+        "https://step-checking-xpze.vercel.app/api/auth/google",
         {
           credential:
             credentialResponse.credential,

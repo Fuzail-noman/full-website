@@ -29,7 +29,7 @@ export default function ForgotPassword() {
 
     try {
       const res = await axios.post(
-        "https://lumora-git-main-fuzail-s-projects2.vercel.app/api/auth/forgot-password",
+        "https://step-checking-xpze.vercel.app/api/auth/forgot-password",
         {
           email,
           newPassword,
