@@ -3,7 +3,6 @@ import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "../assets/logo2.png";
 import { useNavigate, Link } from "react-router";
-import { GoogleLogin } from "@react-oauth/google";
 
 export default function Sign_in() {
   const navigate = useNavigate();
@@ -27,20 +26,18 @@ export default function Sign_in() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setMessage("");
 
     try {
       const res = await axios.post(
-        "https://step-checking-xpze.vercel.app/api/auth/login",
+        "https://step-checking-2xdq.vercel.app/api/auth/login",
         form
       );
 
       if (res.data.success) {
         localStorage.setItem("token", res.data.token);
         localStorage.setItem("userLoggedIn", "true");
-        localStorage.setItem(
-          "user",
-          JSON.stringify(res.data.user)
-        );
+        localStorage.setItem("user", JSON.stringify(res.data.user));
 
         setSuccess(true);
         setMessage("Login Successful");
@@ -51,51 +48,18 @@ export default function Sign_in() {
       } else {
         setMessage(res.data.message);
       }
-    } catch {
-      setMessage("Server Error");
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message || "Server Error"
+      );
     }
 
     setLoading(false);
   };
 
-  const handleGoogleSuccess = async (
-    credentialResponse
-  ) => {
-    try {
-      const res = await axios.post(
-        "https://step-checking-xpze.vercel.app/api/auth/google",
-        {
-          credential:
-            credentialResponse.credential,
-        }
-      );
-
-      if (res.data.success) {
-        localStorage.setItem(
-          "token",
-          res.data.token
-        );
-
-        localStorage.setItem(
-          "userLoggedIn",
-          "true"
-        );
-
-        localStorage.setItem(
-          "user",
-          JSON.stringify(res.data.user)
-        );
-
-        navigate("/");
-      }
-    } catch {
-      setMessage("Google Login Failed");
-    }
-  };
-
   return (
     <div className="relative min-h-screen bg-[#050B18] flex items-center justify-center overflow-hidden px-4">
-
+      {/* Background Glow */}
       <div className="absolute w-96 h-96 bg-yellow-500/20 blur-[120px] rounded-full top-0 left-0 animate-pulse" />
       <div className="absolute w-96 h-96 bg-yellow-400/20 blur-[120px] rounded-full bottom-0 right-0 animate-pulse" />
 
@@ -116,9 +80,9 @@ export default function Sign_in() {
         className="w-full max-w-md z-10"
       >
         <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-8">
-
           <img
             src={logo}
+            alt="Logo"
             className="h-20 mx-auto mb-6"
           />
 
@@ -131,7 +95,13 @@ export default function Sign_in() {
           </p>
 
           {message && (
-            <p className="text-yellow-400 text-center mb-4">
+            <p
+              className={`text-center mb-4 ${
+                success
+                  ? "text-green-400"
+                  : "text-yellow-400"
+              }`}
+            >
               {message}
             </p>
           )}
@@ -139,12 +109,9 @@ export default function Sign_in() {
           <AnimatePresence>
             {success && (
               <motion.div
-                initial={{
-                  opacity: 0,
-                }}
-                animate={{
-                  opacity: 1,
-                }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 className="bg-green-500/10 text-green-300 p-3 rounded-xl text-center mb-4"
               >
                 ✅ Logged In
@@ -160,7 +127,9 @@ export default function Sign_in() {
               type="email"
               name="email"
               placeholder="Email"
+              value={form.email}
               onChange={handleChange}
+              required
               className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-white outline-none"
             />
 
@@ -168,55 +137,35 @@ export default function Sign_in() {
               type="password"
               name="password"
               placeholder="Password"
+              value={form.password}
               onChange={handleChange}
+              required
               className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-white outline-none"
             />
 
             <div className="text-right">
               <Link
                 to="/forgotpassword"
-                className="text-yellow-400"
+                className="text-yellow-400 hover:underline"
               >
                 Forgot Password?
               </Link>
             </div>
 
-            <button className="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-600 to-yellow-400 text-black font-bold">
-              {loading
-                ? "Signing In..."
-                : "Sign In"}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-600 to-yellow-400 text-black font-bold hover:opacity-90 transition"
+            >
+              {loading ? "Signing In..." : "Sign In"}
             </button>
           </form>
 
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-[1px] flex-1 bg-white/10"></div>
-
-            <span className="text-gray-400 text-sm">
-              OR
-            </span>
-
-            <div className="h-[1px] flex-1 bg-white/10"></div>
-          </div>
-
-          <div className="flex justify-center">
-            <GoogleLogin
-              onSuccess={
-                handleGoogleSuccess
-              }
-              onError={() =>
-                setMessage(
-                  "Google Login Failed"
-                )
-              }
-            />
-          </div>
-
           <p className="text-center text-gray-400 mt-6">
             Don't have an account?
-
             <Link
               to="/signup"
-              className="text-yellow-400 ml-2"
+              className="text-yellow-400 ml-2 hover:underline"
             >
               Sign Up
             </Link>

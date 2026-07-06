@@ -41,7 +41,7 @@ export default function Sign_up() {
 
     try {
       const res = await axios.post(
-        "https://step-checking-xpze.vercel.app/api/auth/signup",
+        "https://step-checking-2xdq.vercel.app/api/auth/signup",
         {
           name: form.name,
           email: form.email,

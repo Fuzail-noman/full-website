@@ -29,7 +29,7 @@ export default function ForgotPassword() {
 
     try {
       const res = await axios.post(
-        "https://step-checking-xpze.vercel.app/api/auth/forgot-password",
+        "https://step-checking-2xdq.vercel.app/api/auth/forgot-password",
         {
           email,
           newPassword,

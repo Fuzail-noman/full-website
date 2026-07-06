@@ -60,7 +60,7 @@ export default function CheckoutStep2() {
       setLoading(true);
 
       const res = await axios.post(
-        "hhttps://lumora-one-xi.vercel.app/api/orders/create",
+        "https://step-checking-2xdq.vercel.app/api/orders/create",
         {
           name: form.name,
           phone: form.phone,
